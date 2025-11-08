@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Defense Quest // Minimal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-secondary: #111111;
+            --accent: #ffffff;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888888;
+            --success-muted: #4caf50;
+            --danger-muted: #e53935;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.5;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        /* Header Minimalista */
+        .game-header {
+            text-align: left;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .game-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Stats Minimalista */
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Progress Bar Minimal */
+        .progress-container {
+            height: 4px;
+            background: var(--bg-secondary);
+            margin-bottom: 3rem;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+
+        /* Game Screen area */
+        .game-screen {
+            min-height: 300px;
+        }
+
+        /* Scenario Styling */
+        .scenario-container {
+            animation: fade-in 0.5s ease;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scenario-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            opacity: 0.8;
+        }
+
+        .scenario-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .scenario-text {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        /* Neutral Choice Buttons */
+        .choices-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .choice-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 1.25rem;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+        }
+
+        .choice-btn:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            animation: fade-in 0.3s ease;
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-message.success { color: var(--success-muted); }
+        .result-message.danger { color: var(--danger-muted); }
+
+        .points-gained {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Final Results */
+        .final-results {
+            text-align: center;
+        }
+
+        .final-rank {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            margin: 1.5rem 0;
+            letter-spacing: -1px;
+        }
+
+        .continue-btn {
+            background: var(--accent);
+            color: var(--bg-main);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: opacity 0.2s;
+        }
+
+        .continue-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Utilities */
+        .hidden { display: none; }
+        .fade-out { opacity: 0.5; pointer-events: none; }
+
+        @media (max-width: 768px) {
+            .stats-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+            .game-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <header class="game-header">
+            <div class="game-title">Cyber Defense Protocol // v2.0</div>
+            <div class="subtitle">Terminal de Decisão Estratégica</div>
+        </header>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">Escudos</span>
+                <span class="stat-value" id="shieldCount">3</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="scoreCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Nível</span>
+                <span class="stat-value" id="levelCount">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Streak</span>
+                <span class="stat-value" id="streakCount">0</span>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 10%"></div>
+        </div>
+
+        <main class="game-screen" id="gameScreen">
+            </main>
+    </div>
+
+    <script>
+        // --- Game Data (Mantido o mesmo conteúdo, apenas estrutura de dados) ---
+        const scenarios = [
+            {
+                id: 1,
+                title: "Início - O Desafio",
+                icon: "⚡",
+                text: "A TechNova está sob ataque. Hackers tentaram invadir nossos sistemas ontem à noite. Como novo analista, sua primeira decisão é crucial para a integridade dos nossos dados.",
+                choices: [
+                    { text: "Começar implementação imediata sem análise prévia", result: "danger", feedback: "ALERTA CRÍTICO: Você expôs a empresa a riscos não mapeados.", points: -3, nextId: 2 },
+                    { text: "Realizar análise completa de vulnerabilidades", result: "success", feedback: "Decisão correta. Análise preventiva é a base da segurança.", points: 2, shield: true, nextId: 2 }
+                ]
+            },
+            {
+                id: 2,
+                title: "Análise de Riscos",
+                icon: "🌐",
+                text: "O servidor principal está exposto à internet sem proteção adequada. Detectamos tentativas de acesso não autorizado de múltiplos IPs estrangeiros.",
+                choices: [
+                    { text: "Publicar direto na nuvem para ganhar tempo", result: "danger", feedback: "FALHA DE SEGURANÇA: Dados de clientes foram expostos publicamente.", points: -5, shield: false, nextId: 3 },
+                    { text: "Executar análise de riscos e hardening antes de expor", result: "success", feedback: "Excelente. Vulnerabilidades críticas foram corrigidas antes da exposição.", points: 3, shield: true, nextId: 3 }
+                ]
+            },
+            {
+                id: 3,
+                title: "Controle de Acesso",
+                icon: "🔑",
+                text: "A equipe de desenvolvimento solicita acesso administrativo total (root) aos servidores de produção para 'agilizar o debug'.",
+                choices: [
+                    { text: "Conceder acesso total conforme solicitado", result: "danger", feedback: "ERRO GRAVE: Uma credencial de desenvolvedor foi comprometida e usada para escalar privilégios.", points: -4, nextId: 4 },
+                    { text: "Negar e implementar política de menor privilégio (PoLP)", result: "success", feedback: "Correto. O princípio do menor privilégio evitou um possível desastre.", points: 3, nextId: 4 }
+                ]
+            },
+            {
+                id: 4,
+                title: "Compliance & Normas",
+                icon: "📜",
+                text: "Um cliente potencial exige comprovação de conformidade com a LGPD para fechar um contrato de alto valor.",
+                choices: [
+                    { text: "Informar que o antivírus atual é suficiente", result: "danger", feedback: "CONTRATO PERDIDO. O cliente identificou falta de maturidade em segurança.", points: -6, nextId: 5 },
+                    { text: "Iniciar processo de adequação formal à LGPD", result: "success", feedback: "Aprovado. A transparência e adequação garantiram o contrato.", points: 5, nextId: 5 }
+                ]
+            },
+            {
+                id: 5,
+                title: "Perímetro de Rede",
+                icon: "🛡️",
+                text: "Tráfego anômalo detectado: 10.000 requisições/segundo na porta SSH vindo de IPs desconhecidos.",
+                choices: [
+                    { text: "Manter portas abertas para evitar queda de serviços legítimos", result: "danger", feedback: "INVASÃO BEM-SUCEDIDA. O ataque de força bruta comprometeu o servidor.", points: -8, shield: false, nextId: 6 },
+                    { text: "Implementar regras restritivas de Firewall e ativar IPS", result: "success", feedback: "Ataque mitigado. O tráfego malicioso foi bloqueado na borda.", points: 4, shield: true, nextId: 6 }
+                ]
+            },
+             {
+                id: 6,
+                title: "Engenharia Social",
+                icon: "🎣",
+                text: "Funcionários relatam recebimento de e-mail urgente do 'CEO' solicitando transferência financeira imediata.",
+                choices: [
+                    { text: "Autorizar o financeiro a realizar a transferência", result: "danger", feedback: "FRAUDE CONFIRMADA. Foi um ataque de Business Email Compromise (BEC).", points: -7, nextId: 7 },
+                    { text: "Alertar a empresa sobre Phishing e verificar o remetente", result: "success", feedback: "Golpe evitado. A verificação de canal duplo salvou os recursos da empresa.", points: 4, nextId: 7 }
+                ]
+            },
+            {
+                id: 7,
+                title: "Segurança de Aplicação",
+                icon: "💻",
+                text: "Auditoria no e-commerce apontou vulnerabilidades de SQL Injection nos formulários de login.",
+                choices: [
+                    { text: "Adiar a correção para o próximo sprint mensal", result: "danger", feedback: "VAZAMENTO DE DADOS. A vulnerabilidade foi explorada antes da correção.", points: -9, nextId: 8 },
+                    { text: "Implementar validação de input e WAF imediatamente", result: "success", feedback: "Seguro. As camadas de proteção neutralizaram as tentativas de injeção.", points: 5, nextId: 8 }
+                ]
+            },
+            {
+                id: 8,
+                title: "Proteção de Dados",
+                icon: "🔒",
+                text: "Descoberto que senhas antigas de clientes estão armazenadas em texto puro no banco legado.",
+                choices: [
+                    { text: "Manter como está para não quebrar sistemas legados", result: "danger", feedback: "INCIDENTE CRÍTICO. As senhas vazaram e não estavam protegidas.", points: -10, nextId: 9 },
+                    { text: "Aplicar hash com salt em todas as senhas imediatamente", result: "success", feedback: "Dados protegidos. Mesmo se vazados, os hashes são inúteis sem esforço computacional massivo.", points: 6, nextId: 9 }
+                ]
+            },
+            {
+                id: 9,
+                title: "Resposta a Incidentes",
+                icon: "🚨",
+                text: "3:00 AM. O sistema de monitoramento detecta exfiltração de dados lenta e contínua para um servidor suspeito.",
+                choices: [
+                    { text: "Aguardar o horário comercial para investigar", result: "danger", feedback: "DANO IRREVERSÍVEL. Terabytes de dados confidenciais foram roubados durante a madrugada.", points: -8, nextId: 10 },
+                    { text: "Acionar plano de resposta a incidentes imediatamente", result: "success", feedback: "Contenção efetiva. A exfiltração foi interrompida minutos após o início.", points: 7, nextId: 10 }
+                ]
+            },
+            {
+                id: 10,
+                title: "O Teste Final",
+                icon: "☠️",
+                text: "O grupo 'DarkPhantom' ameaça um ataque DDoS massivo coordenado contra toda a infraestrutura da TechNova em 1 hora.",
+                choices: [
+                    { text: "Desligar preventivamente os servidores para evitar danos", result: "danger", feedback: "NEGAÇÃO DE SERVIÇO AUTO-INFLIGIDA. O pânico causou mais prejuízo que o ataque real faria.", points: -10, nextId: 11 },
+                    { text: "Ativar mitigação DDoS e escalar infraestrutura elasticamente", result: "success", feedback: "INFRAESTRUTURA RESILIENTE. O ataque foi absorvido sem impacto perceptível aos usuários.", points: 10, nextId: 11 }
+                ]
+            }
+        ];
+
+        let gameState = {
+            currentScenarioId: 1,
+            score: 0,
+            shields: 3,
+            level: 1,
+            streak: 0,
+            history: []
+        };
+
+        function initGame() {
+            loadScenario(1);
+            updateStats();
+        }
+
+        function loadScenario(id) {
+            const scenario = scenarios.find(s => s.id === id);
+            if (!scenario) {
+                showFinalResults();
+                return;
+            }
+
+            const gameScreen = document.getElementById('gameScreen');
+            gameScreen.innerHTML = `
+                <div class="scenario-container">
+                    <div class="scenario-header">
+                        <span class="scenario-icon">${scenario.icon}</span>
+                        <span class="scenario-title">${scenario.title}</span>
+                    </div>
+                    <div class="scenario-text">${scenario.text}</div>
+                    <div class="choices-container">
+                        ${scenario.choices.map((choice, index) => `
+                            <button class="choice-btn" onclick="makeChoice(${id}, ${index})">
+                                > ${choice.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('progressBar').style.width = `${(id / 10) * 100}%`;
+        }
+
+        function makeChoice(scenarioId, choiceIndex) {
+            const scenario = scenarios.find(s => s.id === scenarioId);
+            const choice = scenario.choices[choiceIndex];
+            
+            // Aplica efeito visual de "processando"
+            document.querySelector('.scenario-container').classList.add('fade-out');
+
+            setTimeout(() => {
+                gameState.score += choice.points;
+                if (choice.result === 'success') {
+                    gameState.streak++;
+                    if (choice.shield) gameState.shields = Math.min(gameState.shields + 1, 5);
+                } else {
+                    gameState.streak = 0;
+                    if (choice.shield === false) gameState.shields = Math.max(gameState.shields - 1, 0);
+                }
+                
+                gameState.history.push({ result: choice.result });
+                updateStats();
+                showResult(choice);
+
+                setTimeout(() => {
+                    if (choice.nextId === 11) {
+                        showFinalResults();
+                    } else {
+                        loadScenario(choice.nextId);
+                        gameState.level = choice.nextId;
+                        updateStats();
+                    }
+                }, 2500); // Tempo de leitura do resultado
+            }, 400); // Pequeno delay para sensação de clique
+        }
+
+        function showResult(choice) {
+            const gameScreen = document.getElementById('gameScreen');
+            const isSuccess = choice.result === 'success';
+            // Ícones minimalistas para resultado
+            const icon = isSuccess ? '🛡️' : '⚠️';
+            
+            gameScreen.innerHTML = `
+                <div class="result-screen">
+                    <div class="result-icon">${icon}</div>
+                    <div class="result-message ${choice.result}">
+                        ${choice.feedback}
+                    </div>
+                    <div class="points-gained">
+                        ${choice.points > 0 ? '+' : ''}${choice.points} PTS
+                    </div>
+                </div>
+            `;
+        }
+
+        function showFinalResults() {
+            const gameScreen = document.getElementById('gameScreen');
+            let rank = 'Analista Júnior';
+            if (gameState.score >= 40) rank = 'Arquiteto de Segurança Sênior';
+            else if (gameState.score >= 20) rank = 'Especialista em Defesa';
+
+            gameScreen.innerHTML = `
+                <div class="final-results">
+                    <h2>RELATÓRIO FINAL</h2>
+                    <div class="final-rank">${rank}</div>
+                    <div class="points-gained">${gameState.score} PONTOS TOTAIS</div>
+                    
+                    <div style="margin: 2rem 0; color: var(--text-secondary);">
+                        <p>Decisões Corretas: ${gameState.history.filter(h => h.result === 'success').length}</p>
+                        <p>Falhas de Segurança: ${gameState.history.filter(h => h.result === 'danger').length}</p>
+                    </div>
+                    
+                    <button class="continue-btn" onclick="restartGame()">
+                        REINICIAR SIMULAÇÃO
+                    </button>
+                </div>
+            `;
+        }
+
+        function updateStats() {
+            document.getElementById('shieldCount').textContent = gameState.shields;
+            document.getElementById('scoreCount').textContent = gameState.score;
+            document.getElementById('levelCount').textContent = gameState.level;
+            document.getElementById('streakCount').textContent = gameState.streak;
+        }
+
+        function restartGame() {
+            gameState = { currentScenarioId: 1, score: 0, shields: 3, level: 1, streak: 0, history: [] };
+            initGame();
+        }
+
+        initGame();
+    </script>
+</body>
+</html>
